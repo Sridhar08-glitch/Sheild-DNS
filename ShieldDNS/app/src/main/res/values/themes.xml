@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme: a dark, no-action-bar shell. Compose draws the
+         actual UI; this theme only governs the window before Compose attaches. -->
+    <!-- Compose draws the UI; this XML theme only styles the window shell before
+         Compose attaches. AppCompat's DayNight base is on the classpath (we do
+         NOT bundle the com.google.android.material view library). -->
+    <style name="Theme.ShieldDNS" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/shield_black</item>
+        <item name="android:navigationBarColor">@color/shield_black</item>
+        <item name="android:windowBackground">@color/shield_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
+
+    <!-- Splash theme using the Android 12+ SplashScreen API. On older versions
+         the AndroidX core-splashscreen compat layer renders the same icon. -->
+    <style name="Theme.ShieldDNS.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/shield_black</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_shield_splash</item>
+        <item name="windowSplashScreenAnimationDuration">600</item>
+        <item name="postSplashScreenTheme">@style/Theme.ShieldDNS</item>
+    </style>
+
+</resources>

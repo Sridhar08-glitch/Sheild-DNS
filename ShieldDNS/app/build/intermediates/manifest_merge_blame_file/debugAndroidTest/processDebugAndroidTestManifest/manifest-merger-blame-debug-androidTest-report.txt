@@ -1,0 +1,118 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.holoraperformance.shielddns.debug.test" >
+4
+5    <uses-sdk
+5-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:5:5-74
+6        android:minSdkVersion="26"
+6-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:5:15-41
+7        android:targetSdkVersion="35" />
+7-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:5:42-71
+8
+9    <instrumentation
+9-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:11:5-15:87
+10        android:name="androidx.benchmark.junit4.AndroidBenchmarkRunner"
+10-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:11:22-85
+11        android:functionalTest="false"
+11-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:14:22-52
+12        android:handleProfiling="false"
+12-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:13:22-53
+13        android:label="Tests for com.holoraperformance.shielddns.debug"
+13-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:15:22-85
+14        android:targetPackage="com.holoraperformance.shielddns.debug" />
+14-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:12:22-83
+15    <!--
+16    This is needed to write benchmark report data to an external directory during instrumented
+17    tests to allow the accompanying androidx.benchmark gradle plugin to pull the reports onto host
+18     machine after the tests are done running.
+19    -->
+20    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+20-->[androidx.benchmark:benchmark-common:1.3.1] C:\Users\USER\.gradle\caches\8.9\transforms\4b18d4629ad7d18816a11c5784e95b0d\transformed\benchmark-common-1.3.1\AndroidManifest.xml:27:5-81
+20-->[androidx.benchmark:benchmark-common:1.3.1] C:\Users\USER\.gradle\caches\8.9\transforms\4b18d4629ad7d18816a11c5784e95b0d\transformed\benchmark-common-1.3.1\AndroidManifest.xml:27:22-78
+21    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+22
+23    <queries>
+23-->[androidx.test:runner:1.6.2] C:\Users\USER\.gradle\caches\8.9\transforms\28f28c39b1f1213d53d389a168a4bda2\transformed\runner-1.6.2\AndroidManifest.xml:24:5-28:15
+24        <package android:name="androidx.test.orchestrator" />
+24-->[androidx.test:runner:1.6.2] C:\Users\USER\.gradle\caches\8.9\transforms\28f28c39b1f1213d53d389a168a4bda2\transformed\runner-1.6.2\AndroidManifest.xml:25:9-62
+24-->[androidx.test:runner:1.6.2] C:\Users\USER\.gradle\caches\8.9\transforms\28f28c39b1f1213d53d389a168a4bda2\transformed\runner-1.6.2\AndroidManifest.xml:25:18-59
+25        <package android:name="androidx.test.services" />
+25-->[androidx.test:runner:1.6.2] C:\Users\USER\.gradle\caches\8.9\transforms\28f28c39b1f1213d53d389a168a4bda2\transformed\runner-1.6.2\AndroidManifest.xml:26:9-58
+25-->[androidx.test:runner:1.6.2] C:\Users\USER\.gradle\caches\8.9\transforms\28f28c39b1f1213d53d389a168a4bda2\transformed\runner-1.6.2\AndroidManifest.xml:26:18-55
+26        <package android:name="com.google.android.apps.common.testing.services" />
+26-->[androidx.test:runner:1.6.2] C:\Users\USER\.gradle\caches\8.9\transforms\28f28c39b1f1213d53d389a168a4bda2\transformed\runner-1.6.2\AndroidManifest.xml:27:9-83
+26-->[androidx.test:runner:1.6.2] C:\Users\USER\.gradle\caches\8.9\transforms\28f28c39b1f1213d53d389a168a4bda2\transformed\runner-1.6.2\AndroidManifest.xml:27:18-80
+27    </queries>
+28
+29    <uses-permission android:name="android.permission.REORDER_TASKS" />
+29-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:24:5-72
+29-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:24:22-69
+30
+31    <application
+31-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:7:5-9:19
+32        android:debuggable="true"
+33        android:extractNativeLibs="false" >
+34        <uses-library android:name="android.test.runner" />
+34-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:8:9-60
+34-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:8:23-57
+35        <!-- Activity used to block background content while benchmarks are running -->
+36        <activity
+36-->[androidx.benchmark:benchmark-common:1.3.1] C:\Users\USER\.gradle\caches\8.9\transforms\4b18d4629ad7d18816a11c5784e95b0d\transformed\benchmark-common-1.3.1\AndroidManifest.xml:32:9-36:20
+37            android:name="androidx.benchmark.IsolationActivity"
+37-->[androidx.benchmark:benchmark-common:1.3.1] C:\Users\USER\.gradle\caches\8.9\transforms\4b18d4629ad7d18816a11c5784e95b0d\transformed\benchmark-common-1.3.1\AndroidManifest.xml:33:13-64
+38            android:exported="true"
+38-->[androidx.benchmark:benchmark-common:1.3.1] C:\Users\USER\.gradle\caches\8.9\transforms\4b18d4629ad7d18816a11c5784e95b0d\transformed\benchmark-common-1.3.1\AndroidManifest.xml:34:13-36
+39            android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen" >
+39-->[androidx.benchmark:benchmark-common:1.3.1] C:\Users\USER\.gradle\caches\8.9\transforms\4b18d4629ad7d18816a11c5784e95b0d\transformed\benchmark-common-1.3.1\AndroidManifest.xml:35:13-77
+40        </activity>
+41        <activity
+41-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:27:9-34:20
+42            android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity"
+42-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:28:13-99
+43            android:exported="true"
+43-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:29:13-36
+44            android:theme="@style/WhiteBackgroundTheme" >
+44-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:30:13-56
+45            <intent-filter android:priority="-100" >
+45-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:31:13-33:29
+45-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:31:28-51
+46                <category android:name="android.intent.category.LAUNCHER" />
+46-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:32:17-77
+46-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:32:27-74
+47            </intent-filter>
+48        </activity>
+49        <activity
+49-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:35:9-42:20
+50            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity"
+50-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:36:13-95
+51            android:exported="true"
+51-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:37:13-36
+52            android:theme="@style/WhiteBackgroundTheme" >
+52-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:38:13-56
+53            <intent-filter android:priority="-100" >
+53-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:31:13-33:29
+53-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:31:28-51
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:32:17-77
+54-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:32:27-74
+55            </intent-filter>
+56        </activity>
+57        <activity
+57-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:43:9-50:20
+58            android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity"
+58-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:44:13-103
+59            android:exported="true"
+59-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:45:13-36
+60            android:theme="@style/WhiteBackgroundDialogTheme" >
+60-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:46:13-62
+61            <intent-filter android:priority="-100" >
+61-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:31:13-33:29
+61-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:31:28-51
+62                <category android:name="android.intent.category.LAUNCHER" />
+62-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:32:17-77
+62-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:32:27-74
+63            </intent-filter>
+64        </activity>
+65    </application>
+66
+67</manifest>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 dark palette anchor colors. The full ColorScheme is defined
+         in Compose (ui/theme/Color.kt); these XML values back the splash theme
+         and the launcher window background so there is no white flash. -->
+    <color name="shield_black">#FF0A0E14</color>
+    <color name="shield_surface">#FF121722</color>
+    <color name="shield_primary">#FF35E0A1</color>
+    <color name="shield_on_primary">#FF06281C</color>
+    <color name="shield_red">#FFFF5468</color>
+    <color name="shield_amber">#FFFFC14E</color>
+    <color name="shield_blue">#FF4EA8FF</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

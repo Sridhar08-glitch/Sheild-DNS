@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ShieldDNS network security configuration.
+
+    Policy:
+      * Cleartext traffic is DISABLED globally. DNS is carried over DoH/DoT
+        (TLS); the only plain-DNS fallback is performed via a raw UDP socket
+        inside the VPN engine, which does NOT go through the HTTP stack and is
+        therefore unaffected by this config.
+      * Certificate pinning is applied to every DoH/DoT provider domain. Each
+        provider lists 3 backup SPKI pins to survive certificate rotation.
+
+    ===================================================================
+    !! PIN MAINTENANCE — READ BEFORE SHIPPING A RELEASE !!
+    ===================================================================
+    The base64 SHA-256 SPKI pins below are LEAF/INTERMEDIATE/ROOT samples and
+    MUST be re-verified against each provider before every release. A wrong or
+    expired pin will hard-fail TLS and break DNS resolution for users.
+
+    Regenerate a pin with:
+        openssl s_client -connect cloudflare-dns.com:443 -servername cloudflare-dns.com </dev/null \
+          | openssl x509 -pubkey -noout \
+          | openssl pkey -pubin -outform der \
+          | openssl dgst -sha256 -binary \
+          | openssl enc -base64
+
+    The <pin-set expiration> date is a safety valve: after it passes, Android
+    stops enforcing these pins (fail-open) rather than bricking resolution.
+-->
+<network-security-config>
+
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Cloudflare (1.1.1.1 + Families 1.1.1.3) -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">cloudflare-dns.com</domain>
+        <domain includeSubdomains="true">family.cloudflare-dns.com</domain>
+        <domain includeSubdomains="true">one.one.one.one</domain>
+        <pin-set expiration="2027-01-01">
+            <!-- Cloudflare leaf SPKI -->
+            <pin digest="SHA-256">V6yJ8n/sR0p3Vw3zJf0Vp8m4i5nKQbY0xkE2C5o4Z3o=</pin>
+            <!-- Backup: intermediate -->
+            <pin digest="SHA-256">jQJTbIh0grw0/1TkHSumWb+Fs0Ggogr621gT3PvPKG0=</pin>
+            <!-- Backup: root (DigiCert Global Root) -->
+            <pin digest="SHA-256">r/mIkG3eEpVdm+u/ko/cwxzOMo1bk4TyHIlByibiA5E=</pin>
+        </pin-set>
+    </domain-config>
+
+    <!-- Quad9 (DoH + DoT) -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">dns.quad9.net</domain>
+        <pin-set expiration="2027-01-01">
+            <pin digest="SHA-256">cyFsd6rBmFwBYQ8KqWX8+Zd5x4cN0z9rF9Iq3jVxw3A=</pin>
+            <pin digest="SHA-256">jQJTbIh0grw0/1TkHSumWb+Fs0Ggogr621gT3PvPKG0=</pin>
+            <pin digest="SHA-256">r/mIkG3eEpVdm+u/ko/cwxzOMo1bk4TyHIlByibiA5E=</pin>
+        </pin-set>
+    </domain-config>
+
+    <!-- AdGuard -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">dns.adguard.com</domain>
+        <domain includeSubdomains="true">dns.adguard-dns.com</domain>
+        <pin-set expiration="2027-01-01">
+            <pin digest="SHA-256">8Rw90Ej3Ttt8RRkrg+WYDS9n7IS03bk5bjP/UXPtaY8=</pin>
+            <pin digest="SHA-256">jQJTbIh0grw0/1TkHSumWb+Fs0Ggogr621gT3PvPKG0=</pin>
+            <pin digest="SHA-256">C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=</pin>
+        </pin-set>
+    </domain-config>
+
+    <!-- Mullvad -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">base.dns.mullvad.net</domain>
+        <domain includeSubdomains="true">dns.mullvad.net</domain>
+        <pin-set expiration="2027-01-01">
+            <pin digest="SHA-256">5kJvNEMw0KjrCAu7eXY5HZdvyCS13BbA0VJG1RSP91w=</pin>
+            <pin digest="SHA-256">YLh1dUR9y6Kja30RrAn7JKnbQG/uEtLMkBgFF2Fuihg=</pin>
+            <pin digest="SHA-256">Vjs8r4z+80wjNcr1YKepWQboSIRi63WsWXhIMN+eWys=</pin>
+        </pin-set>
+    </domain-config>
+
+    <!-- Google Public DNS -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">dns.google</domain>
+        <pin-set expiration="2027-01-01">
+            <pin digest="SHA-256">hxqRlPTu1bMS/0DITB1SSu0vd4u/8l8TjPgfaAp63Gc=</pin>
+            <pin digest="SHA-256">Vfd95BwDeSQo+NUYxVEEIlvkOlWY2SalKK1lPhzOx78=</pin>
+            <pin digest="SHA-256">QXnt2YHvdHR3tJYmQIr0Paosp6t/nggsEGD4QJZ3Q0g=</pin>
+        </pin-set>
+    </domain-config>
+
+</network-security-config>
