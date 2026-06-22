@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.holoraperformance.shielddns.benchmark"
+    namespace = "com.sridhar.shielddns.benchmark"
     compileSdk = 35
 
     defaultConfig {

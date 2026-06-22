@@ -22,7 +22,7 @@ keytool -genkeypair \
   -validity 10000 \
   -keystore keystore/shielddns-release.jks \
   -storetype JKS \
-  -dname "CN=Holora Performance, OU=ShieldDNS, O=Holora Performance, L=, ST=, C="
+  -dname "CN=Sridhar Mahalingam, OU=ShieldDNS, O=Sridhar Mahalingam, L=, ST=, C="
 ```
 
 `keytool` will prompt for the keystore password and (optionally) a separate key

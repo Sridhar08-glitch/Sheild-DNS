@@ -45,7 +45,7 @@
 
 ShieldDNS is a fully on-device DNS firewall for Android. It intercepts every DNS query your phone makes by running a local VPN tunnel — **no traffic leaves your device through a third-party proxy.** Ads, trackers, malware domains, and redirect chains are blocked at the DNS layer before any connection is ever established.
 
-- **Package:** `com.holoraperformance.shielddns`
+- **Package:** `com.sridhar.shielddns`
 - **Min SDK:** 26 (Android 8.0 Oreo) · **Target SDK:** 35
 - **Process isolation:** VPN logic runs in a dedicated `:vpn` process, separated from the UI
 - **No Play Services. No Firebase. No analytics. No telemetry.**
@@ -234,7 +234,7 @@ The static trie and Bloom filter are built once at startup (or after a blocklist
 ### 1. Clone
 
 ```bash
-git clone https://github.com/holoraperformance/shielddns.git
+git clone https://github.com/sridharansridhar22/shielddns.git
 cd shielddns
 ```
 
@@ -265,7 +265,7 @@ Out of the box ShieldDNS uses **Cloudflare** (1.1.1.1) over DoH as the primary r
 ```
 ShieldDNS/
 ├── app/
-│   └── src/main/java/com/holoraperformance/shielddns/
+│   └── src/main/java/com/sridhar/shielddns/
 │       ├── core/
 │       │   ├── buffer/          # RollingDnsBuffer, SeenBeforeCache, DnsEvent
 │       │   ├── dns/             # DnsResolutionEngine, DnsMessage, DnsCache,
@@ -401,7 +401,7 @@ ShieldDNS is distributed as a self-contained sideloadable APK — no Play Store,
 keytool -genkeypair \
   -alias shielddns -keyalg RSA -keysize 4096 -validity 10000 \
   -keystore keystore/shielddns-release.jks \
-  -dname "CN=Holora Performance, OU=ShieldDNS, O=Holora Performance, L=, ST=, C="
+  -dname "CN=Sridhar Mahalingam, OU=ShieldDNS, O=Sridhar Mahalingam, L=, ST=, C="
 
 # 2. Create keystore.properties at the repo root
 # storeFile=keystore/shielddns-release.jks
@@ -423,7 +423,7 @@ See **[SIGNING.md](SIGNING.md)** for the full guide including certificate pinnin
 
 ## Contributing
 
-ShieldDNS is developed by **Holora Performance**. Contributions that improve privacy, performance, or battery efficiency are welcome.
+ShieldDNS is developed by **Sridhar Mahalingam**. Contributions that improve privacy, performance, or battery efficiency are welcome.
 
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feat/my-feature`
@@ -442,17 +442,17 @@ ShieldDNS is developed by **Holora Performance**. Contributions that improve pri
 
 ## Author
 
-**Holora Performance**
+**Sridhar Mahalingam**
 Built with care for users who want control over their own DNS.
 
-- Website: [holoraperformance.com](https://holoraperformance.com)
-- Email: [software@holoraperformance.com](mailto:software@holoraperformance.com)
+- GitHub: [github.com/sridharansridhar22](https://github.com/sridharansridhar22)
+- Email: [sridharansridhar22@gmail.com](mailto:sridharansridhar22@gmail.com)
 
 ---
 
 ## License
 
-This project is proprietary software. All rights reserved by Holora Performance.
+This project is proprietary software. All rights reserved by Sridhar Mahalingam.
 Redistribution, modification, or commercial use without written permission is prohibited.
 
 ---

@@ -28,17 +28,17 @@
 
 # --- AIDL / Parcelable --------------------------------------------------------
 # Generated Stub/Proxy classes and our Parcelable IPC models must survive.
--keep class com.holoraperformance.shielddns.service.aidl.** { *; }
+-keep class com.sridhar.shielddns.service.aidl.** { *; }
 -keep class * implements android.os.Parcelable {
     public static final android.os.Parcelable$Creator *;
 }
 
 # --- VPN service / receivers (referenced from manifest) -----------------------
--keep class com.holoraperformance.shielddns.service.ShieldVpnService { *; }
--keep class com.holoraperformance.shielddns.service.BootReceiver { *; }
--keep class com.holoraperformance.shielddns.service.NotificationActionReceiver { *; }
--keep class com.holoraperformance.shielddns.ShieldApplication { *; }
--keep class com.holoraperformance.shielddns.MainActivity { *; }
+-keep class com.sridhar.shielddns.service.ShieldVpnService { *; }
+-keep class com.sridhar.shielddns.service.BootReceiver { *; }
+-keep class com.sridhar.shielddns.service.NotificationActionReceiver { *; }
+-keep class com.sridhar.shielddns.ShieldApplication { *; }
+-keep class com.sridhar.shielddns.MainActivity { *; }
 
 # --- Hilt / Dagger ------------------------------------------------------------
 -keep,allowobfuscation,allowshrinking class dagger.hilt.** { *; }
@@ -86,9 +86,9 @@
 
 # --- Our core engine models serialized to disk (binary Trie/Bloom + JSON) -----
 # Field/class names are written into the on-disk format, so don't rename them.
--keep class com.holoraperformance.shielddns.core.matcher.** { *; }
--keep class com.holoraperformance.shielddns.core.buffer.** { *; }
--keep class com.holoraperformance.shielddns.core.reputation.** { *; }
+-keep class com.sridhar.shielddns.core.matcher.** { *; }
+-keep class com.sridhar.shielddns.core.buffer.** { *; }
+-keep class com.sridhar.shielddns.core.reputation.** { *; }
 
 # --- Strip Timber log calls in release ----------------------------------------
 -assumenosideeffects class timber.log.Timber {

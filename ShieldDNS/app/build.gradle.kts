@@ -29,11 +29,11 @@ val hasReleaseKeystore = keystorePropertiesFile.exists() &&
     keystoreProperties.getProperty("storeFile")?.let { rootProject.file(it).exists() } == true
 
 android {
-    namespace = "com.holoraperformance.shielddns"
+    namespace = "com.sridhar.shielddns"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.holoraperformance.shielddns"
+        applicationId = "com.sridhar.shielddns"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -47,7 +47,7 @@ android {
         // Build date is embedded so the About screen can show it without any
         // network call.
         buildConfigField("long", "BUILD_TIMESTAMP", "${System.currentTimeMillis()}L")
-        buildConfigField("String", "GITHUB_URL", "\"https://github.com/holoraperformance/shielddns\"")
+        buildConfigField("String", "GITHUB_URL", "\"https://github.com/sridharansridhar22/shielddns\"")
 
         // Pre-resolved DoH/DoT bootstrap IPs. These are baked in so the VPN can
         // reach its resolver BEFORE the tunnel is established (avoids a chicken-
