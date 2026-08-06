@@ -1,0 +1,127 @@
+<Page x:Class="ShieldDNS.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,20,28,24">
+
+            <!-- Header -->
+            <TextBlock Text="Settings" FontSize="24" FontWeight="Bold"
+                       Foreground="{StaticResource TextPrimaryBrush}"/>
+            <TextBlock Text="Configure blocking behavior and blocklists"
+                       FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,24"/>
+
+            <!-- Shield level -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Shield Level" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                    <TextBlock Text="Controls how aggressively ShieldDNS blocks domains."
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,16"/>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Content="Normal" Margin="0,0,12,0"
+                                     Style="{StaticResource LevelButton}"
+                                     IsChecked="{Binding ShieldLevel, Converter={StaticResource LevelBoolConverter},
+                                                 ConverterParameter=0, Mode=TwoWay}"/>
+                        <RadioButton Content="Aggressive" Margin="0,0,12,0"
+                                     Style="{StaticResource LevelButton}"
+                                     IsChecked="{Binding ShieldLevel, Converter={StaticResource LevelBoolConverter},
+                                                 ConverterParameter=1, Mode=TwoWay}"/>
+                        <RadioButton Content="Nuclear"
+                                     Style="{StaticResource NuclearButton}"
+                                     IsChecked="{Binding ShieldLevel, Converter={StaticResource LevelBoolConverter},
+                                                 ConverterParameter=2, Mode=TwoWay}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Blocklists -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="Blocklists" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                    <TextBlock Text="Active blocklists. Changes apply on next restart."
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,16"/>
+                    <ItemsControl>
+                        <ItemsControl.Items>
+                            <StackPanel Orientation="Horizontal" Margin="0,7">
+                                <CheckBox IsChecked="True" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="OISD Small"
+                                               Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+                                    <TextBlock Text="General ads and trackers"
+                                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,7">
+                                <CheckBox IsChecked="True" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="StevenBlack Hosts"
+                                               Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+                                    <TextBlock Text="Ads, trackers, malware"
+                                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,7">
+                                <CheckBox IsChecked="True" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="Hagezi Threat Intel"
+                                               Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+                                    <TextBlock Text="Malware and phishing"
+                                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,7">
+                                <CheckBox IsChecked="True" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="URLhaus Malware"
+                                               Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+                                    <TextBlock Text="Active malware URLs"
+                                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,7">
+                                <CheckBox IsChecked="True" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="AdGuard Popups"
+                                               Foreground="{StaticResource TextPrimaryBrush}" FontSize="13"/>
+                                    <TextBlock Text="Popup and pop-under ads"
+                                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,7">
+                                <CheckBox IsChecked="False" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel>
+                                    <TextBlock Text="OISD Full (large ~2 GB)"
+                                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                                    <TextBlock Text="Comprehensive — may break some sites"
+                                               Foreground="{StaticResource TextMutedBrush}" FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ItemsControl.Items>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- DNS upstream -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="DNS Upstream" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                    <TextBlock Text="Queries that pass the blocklist are forwarded here."
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,16"/>
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Content="Cloudflare  1.1.1.1" IsChecked="True"
+                                     Style="{StaticResource LevelButton}"/>
+                        <RadioButton Content="Google  8.8.8.8"
+                                     Style="{StaticResource LevelButton}"/>
+                        <RadioButton Content="Quad9  9.9.9.9"
+                                     Style="{StaticResource LevelButton}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

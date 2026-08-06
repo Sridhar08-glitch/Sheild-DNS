@@ -65,4 +65,28 @@ class WorkScheduler @Inject constructor(
             request
         )
     }
+
+    /**
+     * Triggered at startup when bundled assets are missing or any enabled list has
+     * 0 domains. Uses only CONNECTED (no battery/storage constraints) so lists load
+     * on first launch regardless of battery state — blocking coverage is worthless
+     * with an empty blocklist. The periodic job still runs under full constraints.
+     */
+    fun runFirstLaunchDownload() {
+        android.util.Log.w("WorkScheduler",
+            "SHIELD-DNS: Scheduling first-launch blocklist download — " +
+            "lists are empty and the app has severely reduced blocking coverage.")
+        val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+        val request = androidx.work.OneTimeWorkRequestBuilder<BlocklistUpdateWorker>()
+            .setConstraints(constraints)
+            .setExpedited(androidx.work.OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+            .build()
+        WorkManager.getInstance(context).enqueueUniqueWork(
+            Constants.WORK_BLOCKLIST_UPDATE + "_firstlaunch",
+            androidx.work.ExistingWorkPolicy.REPLACE,
+            request
+        )
+    }
 }

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "NFbeW+Y52l0=",
+  "success": true,
+  "projectFilePath": "E:\\adblocker\\ShieldDNS-Windows\\ShieldDNS\\ShieldDNS.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\USER\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.0\\communitytoolkit.mvvm.8.4.0.nupkg.sha512"
+  ],
+  "logs": []
+}

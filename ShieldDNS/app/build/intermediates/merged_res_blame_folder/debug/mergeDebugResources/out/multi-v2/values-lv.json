@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.holoraperformance.shielddns.app-mergeDebugResources-78:/values-lv/values-lv.xml",
+            "outputFile": "com.sridhar.shielddns.app-mergeDebugResources-78:/values-lv/values-lv.xml",
             "map": [
                 {
                     "source": "C:\\Users\\USER\\.gradle\\caches\\8.9\\transforms\\6a43399de7673ae39487fa4950350a5a\\transformed\\core-1.13.1\\res\\values-lv\\values-lv.xml",

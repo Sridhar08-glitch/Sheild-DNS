@@ -25,7 +25,7 @@ object Constants {
     // --- DNS ------------------------------------------------------------------
     const val DNS_PORT = 53
     const val DOT_PORT = 853
-    const val UPSTREAM_TIMEOUT_MS = 2_000L
+    const val UPSTREAM_TIMEOUT_MS = 1_500L
     const val DNS_CACHE_CAPACITY = 8_192
 
     // DNS query types

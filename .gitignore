@@ -1,0 +1,2 @@
+# Archives / build artifacts — never commit these (GitHub rejects >100 MB)
+*.zip

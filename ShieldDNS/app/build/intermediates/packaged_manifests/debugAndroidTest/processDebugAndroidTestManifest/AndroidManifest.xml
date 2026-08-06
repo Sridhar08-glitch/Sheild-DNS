@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.holoraperformance.shielddns.debug.test" >
+    package="com.sridhar.shielddns.debug.test" >
 
     <uses-sdk
         android:minSdkVersion="26"
@@ -10,8 +10,8 @@
         android:name="androidx.benchmark.junit4.AndroidBenchmarkRunner"
         android:functionalTest="false"
         android:handleProfiling="false"
-        android:label="Tests for com.holoraperformance.shielddns.debug"
-        android:targetPackage="com.holoraperformance.shielddns.debug" />
+        android:label="Tests for com.sridhar.shielddns.debug"
+        android:targetPackage="com.sridhar.shielddns.debug" />
     <!--
     This is needed to write benchmark report data to an external directory during instrumented
     tests to allow the accompanying androidx.benchmark gradle plugin to pull the reports onto host

@@ -161,6 +161,21 @@ class DnsResolutionEngine(
                 }
                 ScoreAction.ALLOW -> { /* fall through to resolve */ }
             }
+        } else if (level == ShieldLevel.NORMAL) {
+            // NORMAL mode: run the scorer but only act on very high-confidence threats
+            // (above the conservative threshold). No quarantine — only hard blocks.
+            val score = scorer.evaluate(
+                host = name, seenBefore = seenBefore, frequencyCount = freq,
+                inChain = false, inBurst = false, level = level, nowMs = startMs
+            )
+            if (score.score > level.conservativeAutoblockThreshold) {
+                matcher.blockDomain(name)
+                cache.putDecision(name, type, DnsCache.Decision.BLOCK)
+                seenCache.observe(registrable)
+                recordEvent(nowNanos, name, type, registrable, appUid, DnsResult.BLOCKED, score.score, null, startMs, categoryFor(registrable))
+                callbacks?.onAutoBlocked(name, score.score)
+                return DnsMessage.buildSyntheticResponse(query, Constants.RCODE_NXDOMAIN)
+            }
         }
 
         // 5–8. Resolve upstream, then CNAME-uncloak the answer.
@@ -176,13 +191,19 @@ class DnsResolutionEngine(
                 recordEvent(nowNanos, name, type, registrable, appUid, DnsResult.SERVFAIL, 0, null, startMs)
             }
 
-        // CNAME uncloaking: inspect the resolved chain; block if any hop is listed.
+        // CNAME uncloaking: inspect the full resolved chain — check every alias hop
+        // (not just the final target) so tracker domains cloaked behind a CDN are caught.
         val parsedResp = try { DnsMessage.parse(response) } catch (_: Exception) { null }
         if (parsedResp != null) {
-            val uncloaker = CnameUncloaker { matcher.isBlocked(it) }
+            val uncloaker = CnameUncloaker { hop ->
+                // Check the hop itself AND its registrable domain.
+                matcher.isBlocked(hop) || matcher.isBlocked(DomainUtils.registrableDomain(hop))
+            }
             val result = uncloaker.inspect(parsedResp)
             if (result.blocked) {
+                // Also block the original query name so future queries skip upstream.
                 cache.putDecision(name, type, DnsCache.Decision.BLOCK)
+                if (!matcher.isWhitelisted(name)) matcher.blockDomain(name)
                 recordEvent(nowNanos, name, type, registrable, appUid, DnsResult.BLOCKED, 0, null, startMs, categoryFor(registrable))
                 return DnsMessage.buildSyntheticResponse(query, Constants.RCODE_NXDOMAIN)
             }
@@ -221,10 +242,17 @@ class DnsResolutionEngine(
         // Update seen-before + frequency for allowed/observed names.
         if (result == DnsResult.ALLOWED) seenCache.observe(registrable)
 
-        // Redirect-chain reconstruction.
-        if (level.redirectChainEnabled) {
-            chainDetector.onEvent(stored, buffer)?.let { chain ->
-                callbacks?.onChainDetected(chain)
+        // Redirect-chain reconstruction — enabled at ALL shield levels now.
+        // In NORMAL mode chains are detected and surfaced to the UI but individual
+        // hop domains are only auto-blocked if chainAutoblockEnabled is true.
+        chainDetector.onEvent(stored, buffer)?.let { chain ->
+            callbacks?.onChainDetected(chain)
+            if (level.chainAutoblockEnabled) {
+                chain.hops.forEach { hop ->
+                    if (!matcher.isWhitelisted(hop.domain)) {
+                        matcher.blockDomain(hop.domain)
+                    }
+                }
             }
         }
 

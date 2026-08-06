@@ -41,8 +41,13 @@ class ShieldApplication : Application(), Configuration.Provider {
 
         if (isMainProcess()) {
             appScope.launch {
-                // Seed built-in blocklists on first run so protection works offline.
-                runCatching { blocklistRepo.seedBuiltinsIfNeeded() }
+                // Seed built-in lists on first run. If any enabled list has no domains
+                // (bundled assets absent from APK), trigger an immediate download so
+                // the user gets meaningful blocking coverage without waiting 24 hours.
+                val needsDownload = runCatching { blocklistRepo.seedBuiltinsIfNeeded() }.getOrDefault(false)
+                if (needsDownload) {
+                    workScheduler.runFirstLaunchDownload()
+                }
             }
             workScheduler.scheduleAll()
         }

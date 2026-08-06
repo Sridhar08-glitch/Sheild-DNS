@@ -47,11 +47,24 @@ class ChainDetectorTest {
     }
 
     @Test
-    fun wide_gaps_break_the_chain() {
+    fun gaps_up_to_500ms_are_now_allowed() {
+        // Redesigned detector allows gaps up to 500ms — real-world redirect chains
+        // often have server-side latency that the old 150ms limit rejected.
+        val buffer = RollingDnsBuffer(retentionNanos = Long.MAX_VALUE / 2)
+        val detector = ChainDetector()
+        assertNull(feed(buffer, detector, 0, "a.com", "1.1.1.1"))
+        assertNull(feed(buffer, detector, 300, "b.com", "2.2.2.2"))  // 300ms gap — old code rejected
+        val chain = feed(buffer, detector, 600, "c.com", "3.3.3.3") // 300ms gap
+        assertNotNull("Chains with 300ms gaps should be detected", chain)
+    }
+
+    @Test
+    fun gaps_over_500ms_break_the_chain() {
+        // Gaps > 500ms (the new MAX_GAP) reset the run.
         val buffer = RollingDnsBuffer(retentionNanos = Long.MAX_VALUE / 2)
         val detector = ChainDetector()
         feed(buffer, detector, 0, "a.com", "1.1.1.1")
-        feed(buffer, detector, 400, "b.com", "2.2.2.2") // 400ms gap > 150ms
-        assertNull(feed(buffer, detector, 800, "c.com", "3.3.3.3"))
+        feed(buffer, detector, 700, "b.com", "2.2.2.2")   // 700ms > 500ms — breaks run
+        assertNull(feed(buffer, detector, 1400, "c.com", "3.3.3.3"))  // only 2 events in latest run
     }
 }

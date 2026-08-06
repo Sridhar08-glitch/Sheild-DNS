@@ -44,9 +44,13 @@ class BlocklistRepository @Inject constructor(
     /**
      * First-run seeding: register built-in lists and load the embedded popunder
      * seed + any bundled compressed assets into Room. Idempotent.
+     *
+     * Returns `true` when at least one enabled list has zero domains — the caller
+     * should immediately schedule a one-shot download rather than waiting 24 hours.
      */
-    suspend fun seedBuiltinsIfNeeded() {
+    suspend fun seedBuiltinsIfNeeded(): Boolean {
         val existing = blocklistDao.getAll().associateBy { it.id }
+        var needsImmediateDownload = false
 
         // 1. Embedded popunder seed (always present, ships in the APK code).
         if (existing[SeedBlocklist.LIST_ID] == null) {
@@ -66,6 +70,15 @@ class BlocklistRepository @Inject constructor(
         for (def in BUNDLED_ASSETS) {
             if (existing[def.id] != null) continue
             val rules = loadBundledAsset(def.assetName)
+            if (rules.isEmpty() && def.enabledByDefault) {
+                android.util.Log.w(TAG,
+                    "SHIELD-DNS: Bundled asset '${def.assetName}' is MISSING from the APK. " +
+                    "Run './gradlew downloadBlocklistAssets' and rebuild, or an immediate " +
+                    "network download will be triggered at startup. Blocking coverage is " +
+                    "severely reduced until lists are loaded."
+                )
+                needsImmediateDownload = true
+            }
             blocklistDao.upsert(
                 BlocklistEntity(
                     id = def.id, name = def.name, url = def.url,
@@ -88,7 +101,17 @@ class BlocklistRepository @Inject constructor(
                     checksum = "", updateIntervalHours = def.updateHours, isBuiltin = true
                 )
             )
+            if (def.enabledByDefault) needsImmediateDownload = true
         }
+
+        return needsImmediateDownload
+    }
+
+    /** Total number of domains currently stored in Room across all enabled lists. */
+    suspend fun totalEnabledDomainCount(): Long {
+        val enabled = blocklistDao.getEnabled().map { it.id }
+        if (enabled.isEmpty()) return 0L
+        return enabled.sumOf { blockedDomainDao.countForList(it).toLong() }
     }
 
     private suspend fun persistDomains(listId: String, rules: List<String>, category: Int) {
@@ -221,16 +244,54 @@ class BlocklistRepository @Inject constructor(
     )
 
     companion object {
+        private const val TAG = "BlocklistRepository"
+
+        // Bundled: shipped as compressed APK assets (see downloadBlocklistAssets Gradle task).
+        // The URLs here are the canonical download endpoints used both by the Gradle download
+        // task AND by BlocklistUpdateWorker for periodic refresh.
         val BUNDLED_ASSETS = listOf(
-            ListDef("oisd_small", "OISD Small", "https://small.oisd.nl/", "oisd_small.txt.gz", true, 24, RuleCategory.AD),
-            ListDef("adguard_popup", "AdGuard Popups", "https://filters.adtidy.org/", "adguard_popup.txt.gz", true, 24, RuleCategory.POPUNDER),
-            ListDef("hagezi_tif", "Hagezi Threat Intel", "https://github.com/hagezi/dns-blocklists", "hagezi_tif.txt.gz", true, 24, RuleCategory.MALWARE),
+            ListDef(
+                id = "oisd_small", name = "OISD Small",
+                url = "https://small.oisd.nl/domainswild2",
+                assetName = "oisd_small.txt.gz",
+                enabledByDefault = true, updateHours = 24, category = RuleCategory.AD
+            ),
+            ListDef(
+                id = "adguard_popup", name = "AdGuard Popups",
+                url = "https://filters.adtidy.org/extension/ublock/filters/19.txt",
+                assetName = "adguard_popup.txt.gz",
+                enabledByDefault = true, updateHours = 24, category = RuleCategory.POPUNDER
+            ),
+            ListDef(
+                id = "hagezi_tif", name = "Hagezi Threat Intel",
+                url = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/tif.txt",
+                assetName = "hagezi_tif.txt.gz",
+                enabledByDefault = true, updateHours = 24, category = RuleCategory.MALWARE
+            ),
         )
+
+        // Downloadable-only: enabled by default means the worker fetches them on first launch.
         val DOWNLOADABLE = listOf(
-            ListDef("oisd_full", "OISD Full", "https://big.oisd.nl/", "", false, 24, RuleCategory.AD),
-            ListDef("easylist", "EasyList + EasyPrivacy", "https://easylist.to/easylist/easylist.txt", "", false, 24, RuleCategory.AD),
-            ListDef("stevenblack", "StevenBlack Unified", "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts", "", false, 24, RuleCategory.AD),
-            ListDef("urlhaus", "URLhaus Malware", "https://urlhaus.abuse.ch/downloads/hostfile/", "", false, 6, RuleCategory.MALWARE),
+            ListDef(
+                id = "stevenblack", name = "StevenBlack Unified",
+                url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
+                assetName = "", enabledByDefault = true, updateHours = 24, category = RuleCategory.AD
+            ),
+            ListDef(
+                id = "oisd_full", name = "OISD Full",
+                url = "https://big.oisd.nl/domainswild2",
+                assetName = "", enabledByDefault = false, updateHours = 24, category = RuleCategory.AD
+            ),
+            ListDef(
+                id = "easylist", name = "EasyList + EasyPrivacy",
+                url = "https://easylist.to/easylist/easylist.txt",
+                assetName = "", enabledByDefault = false, updateHours = 24, category = RuleCategory.AD
+            ),
+            ListDef(
+                id = "urlhaus", name = "URLhaus Malware",
+                url = "https://urlhaus.abuse.ch/downloads/hostfile/",
+                assetName = "", enabledByDefault = true, updateHours = 6, category = RuleCategory.MALWARE
+            ),
         )
     }
 }

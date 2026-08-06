@@ -92,6 +92,7 @@ class ShieldVpnService : VpnService(), SocketProtector {
     @Inject lateinit var firewallRepo: FirewallRepository
     @Inject lateinit var settingsRepo: SettingsRepository
     @Inject lateinit var statsRepo: StatisticsRepository
+    @Inject lateinit var workScheduler: com.sridhar.shielddns.worker.WorkScheduler
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     // Bounded pool for concurrent DNS resolution so one slow upstream query never
@@ -266,7 +267,7 @@ class ShieldVpnService : VpnService(), SocketProtector {
 
     private suspend fun loadEngineState() {
         // Index (Trie + Bloom): load from disk or build from Room.
-        blocklistRepo.seedBuiltinsIfNeeded()
+        val needsDownload = blocklistRepo.seedBuiltinsIfNeeded()
         val (trie, bloom) = blocklistRepo.ensureIndex()
         matcher.setStaticIndex(trie, bloom)
         // Whitelist + blacklist.
@@ -276,6 +277,14 @@ class ShieldVpnService : VpnService(), SocketProtector {
         seenCache.load(File(filesDir, Constants.FILE_FREQUENCY))
         // Pre-warm DNS cache with common allow decisions.
         dnsCache.prewarmAllow(PREWARM_DOMAINS)
+
+        // If bundled assets were missing and/or enabled lists have < 1000 domains,
+        // trigger an immediate download so blocking coverage reaches acceptable levels
+        // without waiting for the 24-hour periodic job.
+        if (needsDownload || blocklistRepo.totalEnabledDomainCount() < 1_000L) {
+            Log.w(TAG, "Blocklist domain count is critically low — triggering immediate download")
+            workScheduler.runFirstLaunchDownload()
+        }
     }
 
     private fun establishTunnel() {
@@ -438,10 +447,14 @@ class ShieldVpnService : VpnService(), SocketProtector {
             .build()
         val cb = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
-                Log.i(TAG, "Underlying network available: $network")
-                activeNetwork.set(network)
-                primaryResolver?.updateNetwork(network)
-                secondaryResolver?.updateNetwork(network)
+                val prev = activeNetwork.getAndSet(network)
+                val networkChanged = prev != network
+                Log.i(TAG, "Underlying network available: $network (changed=$networkChanged)")
+                if (networkChanged) {
+                    // New physical network — update socket bindings.
+                    primaryResolver?.updateNetwork(network)
+                    secondaryResolver?.updateNetwork(network)
+                }
                 runCatching { setUnderlyingNetworks(arrayOf(network)) }
                 if (statusCode != VpnState.RUNNING && tun != null) scope.launch { reconnect() }
             }
@@ -454,9 +467,15 @@ class ShieldVpnService : VpnService(), SocketProtector {
                 }
             }
             override fun onLinkPropertiesChanged(network: Network, lp: LinkProperties) {
-                activeNetwork.set(network)
-                primaryResolver?.updateNetwork(network)
-                secondaryResolver?.updateNetwork(network)
+                // Only propagate if this is a DIFFERENT network handle. Firing on
+                // every link-property event (DHCP renewal, RSSI updates, etc.) was
+                // destroying the DoH connection pool and causing cold-start TLS on
+                // every minor network fluctuation.
+                if (network != activeNetwork.get()) {
+                    activeNetwork.set(network)
+                    primaryResolver?.updateNetwork(network)
+                    secondaryResolver?.updateNetwork(network)
+                }
             }
         }
         networkCallback = cb
@@ -571,6 +590,11 @@ class ShieldVpnService : VpnService(), SocketProtector {
         maintenanceJob?.cancel()
         networkCallback?.let { runCatching { cm.unregisterNetworkCallback(it) } }
         networkCallback = null
+        // Release resolver resources (DoT socket, UDP socket, OkHttp pool).
+        runCatching { primaryResolver?.close() }
+        runCatching { secondaryResolver?.close() }
+        primaryResolver = null
+        secondaryResolver = null
         statusCode = VpnState.STOPPED
         foregroundStarted = false
         Log.i(TAG, "VPN stopped")

@@ -1,26 +1,26 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-3    package="com.holoraperformance.shielddns.debug.test" >
+3    package="com.sridhar.shielddns.debug.test" >
 4
 5    <uses-sdk
-5-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:5:5-74
+5-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:5:5-74
 6        android:minSdkVersion="26"
-6-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:5:15-41
+6-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:5:15-41
 7        android:targetSdkVersion="35" />
-7-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:5:42-71
+7-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:5:42-71
 8
 9    <instrumentation
-9-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:11:5-15:87
+9-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:11:5-15:77
 10        android:name="androidx.benchmark.junit4.AndroidBenchmarkRunner"
-10-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:11:22-85
+10-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:11:22-85
 11        android:functionalTest="false"
-11-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:14:22-52
+11-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:14:22-52
 12        android:handleProfiling="false"
-12-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:13:22-53
-13        android:label="Tests for com.holoraperformance.shielddns.debug"
-13-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:15:22-85
-14        android:targetPackage="com.holoraperformance.shielddns.debug" />
-14-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:12:22-83
+12-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:13:22-53
+13        android:label="Tests for com.sridhar.shielddns.debug"
+13-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:15:22-75
+14        android:targetPackage="com.sridhar.shielddns.debug" />
+14-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:12:22-73
 15    <!--
 16    This is needed to write benchmark report data to an external directory during instrumented
 17    tests to allow the accompanying androidx.benchmark gradle plugin to pull the reports onto host
@@ -49,12 +49,12 @@
 29-->[androidx.test:core:1.6.1] C:\Users\USER\.gradle\caches\8.9\transforms\d97488c02448d25588992a2b06ea0b46\transformed\core-1.6.1\AndroidManifest.xml:24:22-69
 30
 31    <application
-31-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:7:5-9:19
+31-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:7:5-9:19
 32        android:debuggable="true"
 33        android:extractNativeLibs="false" >
 34        <uses-library android:name="android.test.runner" />
-34-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:8:9-60
-34-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest118464602216493270.xml:8:23-57
+34-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:8:9-60
+34-->E:\adblocker\ShieldDNS\app\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8230170537225993076.xml:8:23-57
 35        <!-- Activity used to block background content while benchmarks are running -->
 36        <activity
 36-->[androidx.benchmark:benchmark-common:1.3.1] C:\Users\USER\.gradle\caches\8.9\transforms\4b18d4629ad7d18816a11c5784e95b0d\transformed\benchmark-common-1.3.1\AndroidManifest.xml:32:9-36:20

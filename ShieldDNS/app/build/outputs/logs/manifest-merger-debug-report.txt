@@ -245,7 +245,7 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\US
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:31:9-65
 	android:name
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:29:9-42
-activity#com.holoraperformance.shielddns.MainActivity
+activity#com.sridhar.shielddns.MainActivity
 ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:55:9-66:20
 	android:launchMode
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:58:13-44
@@ -269,7 +269,7 @@ category#android.intent.category.LAUNCHER
 ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:64:17-77
 	android:name
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:64:27-74
-service#com.holoraperformance.shielddns.service.ShieldVpnService
+service#com.sridhar.shielddns.service.ShieldVpnService
 ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:69:9-88:19
 	android:process
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:72:13-35
@@ -299,7 +299,7 @@ ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:85:13-87:40
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:87:17-37
 	android:name
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:86:17-73
-receiver#com.holoraperformance.shielddns.service.BootReceiver
+receiver#com.sridhar.shielddns.service.BootReceiver
 ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:91:9-100:20
 	android:exported
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:93:13-36
@@ -321,7 +321,7 @@ action#android.intent.action.LOCKED_BOOT_COMPLETED
 ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:98:17-86
 	android:name
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:98:25-83
-receiver#com.holoraperformance.shielddns.service.NotificationActionReceiver
+receiver#com.sridhar.shielddns.service.NotificationActionReceiver
 ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:103:9-105:40
 	android:exported
 		ADDED from E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:105:13-37
@@ -814,7 +814,7 @@ ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transfor
 		ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
 	android:name
 		ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
-permission#com.holoraperformance.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+permission#com.sridhar.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
 		ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
@@ -824,7 +824,7 @@ uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
-uses-permission#com.holoraperformance.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission#com.sridhar.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:26:22-94

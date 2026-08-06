@@ -1,4 +1,4 @@
-com.holoraperformance.shielddns.test
+com.sridhar.shielddns.test
 attr alpha
 attr font
 attr fontProviderAuthority

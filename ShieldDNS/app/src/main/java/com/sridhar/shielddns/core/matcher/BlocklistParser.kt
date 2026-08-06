@@ -22,12 +22,26 @@ object BlocklistParser {
         "ip6-allnodes", "ip6-allrouters", "0.0.0.0"
     )
 
-    /** Parse a full file body, returning the de-duplicated rule list. */
+    /**
+     * Parse a full file body, returning the de-duplicated rule list.
+     *
+     * Hosts-format lines (`0.0.0.0 foo.com bar.com`) may list multiple hostnames;
+     * all of them are extracted (not just the first) so hosts files with multi-
+     * column entries (e.g. some ad-hoc blocks) are fully imported.
+     */
     fun parse(lines: Sequence<String>): List<String> {
         val out = LinkedHashSet<String>()
         for (line in lines) {
-            val rule = parseLine(line) ?: continue
-            out.add(rule)
+            val trimmed = line.trim()
+            if (trimmed.isEmpty() || trimmed.startsWith('#') || trimmed.startsWith('!')) continue
+            // Hosts format: extract ALL hostnames on the line, not just the first.
+            val firstToken = trimmed.split(Regex("\\s+"), limit = 2).firstOrNull() ?: continue
+            if (HOSTS_IPS.contains(firstToken)) {
+                parseHostsLineAll(trimmed).forEach { out.add(it) }
+                continue
+            }
+            // All other formats: single rule per line.
+            parseLine(trimmed)?.let { out.add(it) }
         }
         return out.toList()
     }

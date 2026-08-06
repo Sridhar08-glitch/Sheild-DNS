@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.holoraperformance.shielddns.test.app-mergeDebugAndroidTestResources-46:/values/values.xml",
+            "outputFile": "com.sridhar.shielddns.test.app-mergeDebugAndroidTestResources-46:/values/values.xml",
             "map": [
                 {
                     "source": "C:\\Users\\USER\\.gradle\\caches\\8.9\\transforms\\d97488c02448d25588992a2b06ea0b46\\transformed\\core-1.6.1\\res\\values\\values.xml",

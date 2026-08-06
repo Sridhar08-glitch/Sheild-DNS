@@ -1,0 +1,8 @@
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\obj\Debug\net8.0-windows\ShieldDNS.csproj.AssemblyReference.cache
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\obj\Debug\net8.0-windows\Views\Pages\DashboardPage.baml
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\obj\Debug\net8.0-windows\Views\Pages\SettingsPage.baml
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\obj\Debug\net8.0-windows\Views\Pages\ActivityPage.g.cs
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\obj\Debug\net8.0-windows\Views\Pages\DashboardPage.g.cs
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\obj\Debug\net8.0-windows\Views\Pages\SettingsPage.g.cs
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\obj\Debug\net8.0-windows\ShieldDNS_MarkupCompile.cache
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\obj\Debug\net8.0-windows\ShieldDNS_MarkupCompile.lref

@@ -1,0 +1,6 @@
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\publish3\ShieldDNS.exe
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\publish3\ShieldDNS.dll
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\publish3\ShieldDNS.deps.json
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\publish3\ShieldDNS.runtimeconfig.json
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\publish3\ShieldDNS.pdb
+E:\adblocker\ShieldDNS-Windows\ShieldDNS\publish3\CommunityToolkit.Mvvm.dll

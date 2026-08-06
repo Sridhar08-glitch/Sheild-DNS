@@ -1,5 +1,9 @@
 import java.util.Properties
 import java.io.FileInputStream
+import java.io.ByteArrayOutputStream
+import java.net.URL
+import java.net.HttpURLConnection
+import java.util.zip.GZIPOutputStream
 
 plugins {
     alias(libs.plugins.android.application)
@@ -157,7 +161,8 @@ android {
 
     androidResources {
         @Suppress("UnstableApiUsage")
-        noCompress += listOf("bin", "dat")
+        // "gz" assets are already compressed; double-compression corrupts them.
+        noCompress += listOf("bin", "dat", "gz")
     }
 
     testOptions {
@@ -171,6 +176,58 @@ android {
         abortOnError = false
         checkReleaseBuilds = true
         warningsAsErrors = false
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Blocklist asset download task.
+//
+// Run manually:  ./gradlew downloadBlocklistAssets
+// It is NOT wired into assemble intentionally — the files are large and only
+// need refreshing periodically. Commit the downloaded files to git so offline
+// builds work without re-downloading.
+//
+// Wire into CI builds with:  preBuild.dependsOn("downloadBlocklistAssets")
+// ---------------------------------------------------------------------------
+tasks.register("downloadBlocklistAssets") {
+    group = "shielddns"
+    description = "Downloads blocklist assets into assets/blocklists/ (gzip-compressed)."
+    doLast {
+        val assets = listOf(
+            "oisd_small.txt.gz"    to "https://small.oisd.nl/domainswild2",
+            "adguard_popup.txt.gz" to "https://filters.adtidy.org/extension/ublock/filters/19.txt",
+            "hagezi_tif.txt.gz"    to "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/tif.txt",
+        )
+        val assetsDir = file("src/main/assets/blocklists")
+        assetsDir.mkdirs()
+        assets.forEach { (name, url) ->
+            val outFile = File(assetsDir, name)
+            println("Downloading $name from $url…")
+            try {
+                val conn = URL(url).openConnection() as HttpURLConnection
+                conn.setRequestProperty("User-Agent", "ShieldDNS-Build/1.0")
+                conn.connectTimeout = 30_000
+                conn.readTimeout   = 120_000
+                conn.connect()
+                if (conn.responseCode !in 200..299) {
+                    println("  WARN: HTTP ${conn.responseCode} — skipping $name")
+                    return@forEach
+                }
+                val raw = conn.inputStream.readBytes()
+                conn.disconnect()
+                // Wrap in gzip if the response wasn't already compressed.
+                val isGzip = raw.size >= 2 && raw[0] == 0x1f.toByte() && raw[1] == 0x8b.toByte()
+                val data = if (isGzip) raw else {
+                    val baos = ByteArrayOutputStream()
+                    GZIPOutputStream(baos).use { it.write(raw) }
+                    baos.toByteArray()
+                }
+                outFile.writeBytes(data)
+                println("  OK: ${data.size} bytes → $name")
+            } catch (e: Exception) {
+                println("  ERROR: ${e.message}")
+            }
+        }
     }
 }
 

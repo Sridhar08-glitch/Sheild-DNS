@@ -1,6 +1,6 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-3    package="com.holoraperformance.shielddns.debug"
+3    package="com.sridhar.shielddns.debug"
 4    android:versionCode="1"
 5    android:versionName="1.0.0-debug" >
 6
@@ -92,12 +92,12 @@
 56
 57    <permission
 57-->[androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
-58        android:name="com.holoraperformance.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+58        android:name="com.sridhar.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
 58-->[androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
 59        android:protectionLevel="signature" />
 59-->[androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
 60
-61    <uses-permission android:name="com.holoraperformance.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- To store the heap dumps and leak analysis results. -->
+61    <uses-permission android:name="com.sridhar.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- To store the heap dumps and leak analysis results. -->
 61-->[androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
 61-->[androidx.core:core:1.13.1] C:\Users\USER\.gradle\caches\8.9\transforms\6a43399de7673ae39487fa4950350a5a\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
 62    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -109,7 +109,7 @@
 64
 65    <application
 65-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:28:5-107:19
-66        android:name="com.holoraperformance.shielddns.ShieldApplication"
+66        android:name="com.sridhar.shielddns.ShieldApplication"
 66-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:29:9-42
 67        android:allowBackup="false"
 67-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:30:9-36
@@ -143,7 +143,7 @@
 85        <provider
 86            android:name="androidx.startup.InitializationProvider"
 86-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:45:13-67
-87            android:authorities="com.holoraperformance.shielddns.debug.androidx-startup"
+87            android:authorities="com.sridhar.shielddns.debug.androidx-startup"
 87-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:46:13-68
 88            android:exported="false" >
 88-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:47:13-37
@@ -169,7 +169,7 @@
 99
 100        <activity
 100-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:55:9-66:20
-101            android:name="com.holoraperformance.shielddns.MainActivity"
+101            android:name="com.sridhar.shielddns.MainActivity"
 101-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:56:13-41
 102            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
 102-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:59:13-94
@@ -196,7 +196,7 @@
 114        <!-- VPN service runs in an isolated :vpn process. -->
 115        <service
 115-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:69:9-88:19
-116            android:name="com.holoraperformance.shielddns.service.ShieldVpnService"
+116            android:name="com.sridhar.shielddns.service.ShieldVpnService"
 116-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:70:13-53
 117            android:exported="false"
 117-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:71:13-37
@@ -234,7 +234,7 @@
 137        <!-- Restart the VPN after reboot or app upgrade if it was enabled. -->
 138        <receiver
 138-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:91:9-100:20
-139            android:name="com.holoraperformance.shielddns.service.BootReceiver"
+139            android:name="com.sridhar.shielddns.service.BootReceiver"
 139-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:92:13-49
 140            android:directBootAware="false"
 140-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:94:13-44
@@ -257,7 +257,7 @@
 149        <!-- Handles notification action buttons (Pause / Block / Allow Once). -->
 150        <receiver
 150-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:103:9-105:40
-151            android:name="com.holoraperformance.shielddns.service.NotificationActionReceiver"
+151            android:name="com.sridhar.shielddns.service.NotificationActionReceiver"
 151-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:104:13-63
 152            android:exported="false" />
 152-->E:\adblocker\ShieldDNS\app\src\main\AndroidManifest.xml:105:13-37
@@ -468,7 +468,7 @@
 258-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:32:9-40:20
 259            android:name="leakcanary.internal.LeakCanaryFileProvider"
 259-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:33:13-70
-260            android:authorities="com.squareup.leakcanary.fileprovider.com.holoraperformance.shielddns.debug"
+260            android:authorities="com.squareup.leakcanary.fileprovider.com.sridhar.shielddns.debug"
 260-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:34:13-88
 261            android:exported="false"
 261-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:35:13-37
@@ -492,7 +492,7 @@
 271-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:45:13-52
 272            android:label="@string/leak_canary_display_activity_label"
 272-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:46:13-71
-273            android:taskAffinity="com.squareup.leakcanary.com.holoraperformance.shielddns.debug"
+273            android:taskAffinity="com.squareup.leakcanary.com.sridhar.shielddns.debug"
 273-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:47:13-76
 274            android:theme="@style/leak_canary_LeakCanary.Base" >
 274-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:48:13-63
@@ -559,7 +559,7 @@
 307-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:81:13-71
 308            android:targetActivity="leakcanary.internal.activity.LeakActivity"
 308-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:82:13-79
-309            android:taskAffinity="com.squareup.leakcanary.com.holoraperformance.shielddns.debug"
+309            android:taskAffinity="com.squareup.leakcanary.com.sridhar.shielddns.debug"
 309-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:83:13-76
 310            android:theme="@style/leak_canary_LeakCanary.Base" >
 310-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:84:13-63
@@ -589,7 +589,7 @@
 323-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:97:13-52
 324            android:label="@string/leak_canary_storage_permission_activity_label"
 324-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:98:13-82
-325            android:taskAffinity="com.squareup.leakcanary.com.holoraperformance.shielddns.debug"
+325            android:taskAffinity="com.squareup.leakcanary.com.sridhar.shielddns.debug"
 325-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:99:13-76
 326            android:theme="@style/leak_canary_Theme.Transparent" />
 326-->[com.squareup.leakcanary:leakcanary-android-core:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\22f99f9e6890d24059adc02c8874d282\transformed\leakcanary-android-core-2.14\AndroidManifest.xml:100:13-65
@@ -602,7 +602,7 @@
 330-->[com.squareup.leakcanary:leakcanary-object-watcher-android:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\f11c9c7aa9b43ce67c9d1ef452170839\transformed\leakcanary-object-watcher-android-2.14\AndroidManifest.xml:8:9-12:40
 331            android:name="leakcanary.internal.MainProcessAppWatcherInstaller"
 331-->[com.squareup.leakcanary:leakcanary-object-watcher-android:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\f11c9c7aa9b43ce67c9d1ef452170839\transformed\leakcanary-object-watcher-android-2.14\AndroidManifest.xml:9:13-78
-332            android:authorities="com.holoraperformance.shielddns.debug.leakcanary-installer"
+332            android:authorities="com.sridhar.shielddns.debug.leakcanary-installer"
 332-->[com.squareup.leakcanary:leakcanary-object-watcher-android:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\f11c9c7aa9b43ce67c9d1ef452170839\transformed\leakcanary-object-watcher-android-2.14\AndroidManifest.xml:10:13-72
 333            android:enabled="@bool/leak_canary_watcher_auto_install"
 333-->[com.squareup.leakcanary:leakcanary-object-watcher-android:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\f11c9c7aa9b43ce67c9d1ef452170839\transformed\leakcanary-object-watcher-android-2.14\AndroidManifest.xml:11:13-69
@@ -612,7 +612,7 @@
 335-->[com.squareup.leakcanary:plumber-android:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\d5993fb38a911d86231fd0cbf75371b7\transformed\plumber-android-2.14\AndroidManifest.xml:8:9-12:40
 336            android:name="leakcanary.internal.PlumberInstaller"
 336-->[com.squareup.leakcanary:plumber-android:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\d5993fb38a911d86231fd0cbf75371b7\transformed\plumber-android-2.14\AndroidManifest.xml:9:13-64
-337            android:authorities="com.holoraperformance.shielddns.debug.plumber-installer"
+337            android:authorities="com.sridhar.shielddns.debug.plumber-installer"
 337-->[com.squareup.leakcanary:plumber-android:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\d5993fb38a911d86231fd0cbf75371b7\transformed\plumber-android-2.14\AndroidManifest.xml:10:13-69
 338            android:enabled="@bool/leak_canary_plumber_auto_install"
 338-->[com.squareup.leakcanary:plumber-android:2.14] C:\Users\USER\.gradle\caches\8.9\transforms\d5993fb38a911d86231fd0cbf75371b7\transformed\plumber-android-2.14\AndroidManifest.xml:11:13-69

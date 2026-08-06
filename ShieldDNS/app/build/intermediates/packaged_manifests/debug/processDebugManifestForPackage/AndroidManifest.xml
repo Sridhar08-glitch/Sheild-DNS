@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.holoraperformance.shielddns.debug"
+    package="com.sridhar.shielddns.debug"
     android:versionCode="1"
     android:versionName="1.0.0-debug" >
 
@@ -55,15 +55,15 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <permission
-        android:name="com.holoraperformance.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.sridhar.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="com.holoraperformance.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- To store the heap dumps and leak analysis results. -->
+    <uses-permission android:name="com.sridhar.shielddns.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- To store the heap dumps and leak analysis results. -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
     <application
-        android:name="com.holoraperformance.shielddns.ShieldApplication"
+        android:name="com.sridhar.shielddns.ShieldApplication"
         android:allowBackup="false"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -84,7 +84,7 @@
         -->
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.holoraperformance.shielddns.debug.androidx-startup"
+            android:authorities="com.sridhar.shielddns.debug.androidx-startup"
             android:exported="false" >
             <meta-data
                 android:name="androidx.lifecycle.ProcessLifecycleInitializer"
@@ -98,7 +98,7 @@
         </provider>
 
         <activity
-            android:name="com.holoraperformance.shielddns.MainActivity"
+            android:name="com.sridhar.shielddns.MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
@@ -113,7 +113,7 @@
 
         <!-- VPN service runs in an isolated :vpn process. -->
         <service
-            android:name="com.holoraperformance.shielddns.service.ShieldVpnService"
+            android:name="com.sridhar.shielddns.service.ShieldVpnService"
             android:exported="false"
             android:foregroundServiceType="specialUse"
             android:permission="android.permission.BIND_VPN_SERVICE"
@@ -136,7 +136,7 @@
 
         <!-- Restart the VPN after reboot or app upgrade if it was enabled. -->
         <receiver
-            android:name="com.holoraperformance.shielddns.service.BootReceiver"
+            android:name="com.sridhar.shielddns.service.BootReceiver"
             android:directBootAware="false"
             android:exported="true" >
             <intent-filter>
@@ -148,7 +148,7 @@
 
         <!-- Handles notification action buttons (Pause / Block / Allow Once). -->
         <receiver
-            android:name="com.holoraperformance.shielddns.service.NotificationActionReceiver"
+            android:name="com.sridhar.shielddns.service.NotificationActionReceiver"
             android:exported="false" />
 
         <activity
@@ -257,7 +257,7 @@
 
         <provider
             android:name="leakcanary.internal.LeakCanaryFileProvider"
-            android:authorities="com.squareup.leakcanary.fileprovider.com.holoraperformance.shielddns.debug"
+            android:authorities="com.squareup.leakcanary.fileprovider.com.sridhar.shielddns.debug"
             android:exported="false"
             android:grantUriPermissions="true" >
             <meta-data
@@ -270,7 +270,7 @@
             android:exported="true"
             android:icon="@mipmap/leak_canary_icon"
             android:label="@string/leak_canary_display_activity_label"
-            android:taskAffinity="com.squareup.leakcanary.com.holoraperformance.shielddns.debug"
+            android:taskAffinity="com.squareup.leakcanary.com.sridhar.shielddns.debug"
             android:theme="@style/leak_canary_LeakCanary.Base" >
             <intent-filter android:label="@string/leak_canary_import_hprof_file" >
                 <action android:name="android.intent.action.VIEW" />
@@ -306,7 +306,7 @@
             android:icon="@mipmap/leak_canary_icon"
             android:label="@string/leak_canary_display_activity_label"
             android:targetActivity="leakcanary.internal.activity.LeakActivity"
-            android:taskAffinity="com.squareup.leakcanary.com.holoraperformance.shielddns.debug"
+            android:taskAffinity="com.squareup.leakcanary.com.sridhar.shielddns.debug"
             android:theme="@style/leak_canary_LeakCanary.Base" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -322,19 +322,19 @@
             android:excludeFromRecents="true"
             android:icon="@mipmap/leak_canary_icon"
             android:label="@string/leak_canary_storage_permission_activity_label"
-            android:taskAffinity="com.squareup.leakcanary.com.holoraperformance.shielddns.debug"
+            android:taskAffinity="com.squareup.leakcanary.com.sridhar.shielddns.debug"
             android:theme="@style/leak_canary_Theme.Transparent" />
 
         <receiver android:name="leakcanary.internal.NotificationReceiver" />
 
         <provider
             android:name="leakcanary.internal.MainProcessAppWatcherInstaller"
-            android:authorities="com.holoraperformance.shielddns.debug.leakcanary-installer"
+            android:authorities="com.sridhar.shielddns.debug.leakcanary-installer"
             android:enabled="@bool/leak_canary_watcher_auto_install"
             android:exported="false" />
         <provider
             android:name="leakcanary.internal.PlumberInstaller"
-            android:authorities="com.holoraperformance.shielddns.debug.plumber-installer"
+            android:authorities="com.sridhar.shielddns.debug.plumber-installer"
             android:enabled="@bool/leak_canary_plumber_auto_install"
             android:exported="false" />
 
