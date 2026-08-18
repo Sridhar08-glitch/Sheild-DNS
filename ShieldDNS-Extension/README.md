@@ -129,8 +129,8 @@ ShieldDNS-Extension/
 
 ```bash
 # Clone the repo
-git clone https://github.com/Sridhar08-glitch/adblocker.git
-cd adblocker/ShieldDNS-Extension
+git clone https://github.com/Sridhar08-glitch/Sheild-DNS.git
+cd Sheild-DNS/ShieldDNS-Extension
 
 # Generate icons (Windows PowerShell)
 .\generate-icons.ps1
@@ -150,7 +150,7 @@ cd adblocker/ShieldDNS-Extension
 Made with ❤️ by **Sridhar Mahalingam**
 
 [![GitHub](https://img.shields.io/badge/GitHub-Sridhar08--glitch-181717?style=flat-square&logo=github)](https://github.com/Sridhar08-glitch)
-[![Email](https://img.shields.io/badge/Email-softwareholoraperformance@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:softwareholoraperformance@gmail.com)
-[![Repo](https://img.shields.io/badge/⭐_Star_this_repo-F59E0B?style=flat-square)](https://github.com/Sridhar08-glitch/adblocker)
+[![Email](https://img.shields.io/badge/Email-sridharansridhar22@gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:sridharansridhar22@gmail.com)
+[![Repo](https://img.shields.io/badge/⭐_Star_this_repo-F59E0B?style=flat-square)](https://github.com/Sridhar08-glitch/Sheild-DNS)
 
 </div>

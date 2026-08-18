@@ -3,7 +3,7 @@
   "name": "ShieldDNS",
   "version": "2.0.0",
   "description": "Full ad blocker — network blocking, element hiding, popup removal. Like uBlock Origin.",
-  "author": "Sridhar",
+  "author": "Sridhar Mahalingam",
   "browser_specific_settings": {
     "gecko": {
       "id": "shielddns@sridhar",

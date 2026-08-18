@@ -11,7 +11,7 @@
 [![Version](https://img.shields.io/badge/version-1.0.0-3B82F6?style=for-the-badge)](.)
 [![Platform](https://img.shields.io/badge/Windows_10+-required-3B82F6?style=for-the-badge&logo=windows&logoColor=white)](.)
 [![.NET](https://img.shields.io/badge/.NET_10-WPF-8B5CF6?style=for-the-badge&logo=dotnet&logoColor=white)](.)
-[![Author](https://img.shields.io/badge/author-Sridhar-00D98B?style=for-the-badge&logo=github)](https://github.com/Sridhar08-glitch)
+[![Author](https://img.shields.io/badge/author-Sridhar_Mahalingam-00D98B?style=for-the-badge&logo=github)](https://github.com/Sridhar08-glitch)
 
 </div>
 
@@ -62,8 +62,8 @@
 
 ```powershell
 # Clone repo
-git clone https://github.com/Sridhar08-glitch/adblocker.git
-cd adblocker/ShieldDNS-Windows
+git clone https://github.com/Sridhar08-glitch/Sheild-DNS.git
+cd Sheild-DNS/ShieldDNS-Windows
 
 # Publish (requires .NET 10 SDK)
 dotnet publish ShieldDNS\ShieldDNS.csproj -c Release -o ShieldDNS\publish
@@ -179,6 +179,6 @@ ShieldDNS-Windows/
 
 <br/>
 
-Made with ❤️ by **Sridhar**
+Made with ❤️ by **Sridhar Mahalingam**
 
 </div>
